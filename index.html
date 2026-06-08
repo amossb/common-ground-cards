@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Common Ground Cards pairs people through shared interests and complementary curiosities, then generates a conversation card."
+    >
+    <title>Common Ground Cards</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar" aria-label="App header">
+        <div>
+          <p class="eyebrow">Live room</p>
+          <h1>Common Ground Cards</h1>
+        </div>
+        <div class="room-meter" aria-live="polite">
+          <span id="participantCount">0</span>
+          <span>people ready</span>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="Common Ground workspace">
+        <aside class="room-panel" aria-label="Room activity">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Room map</p>
+              <h2>Who should meet?</h2>
+            </div>
+            <button class="icon-button" id="demoButton" type="button" aria-label="Run instant demo">
+              <span aria-hidden="true">Demo</span>
+            </button>
+          </div>
+
+          <div class="map-wrap">
+            <canvas id="connectionCanvas" width="720" height="420" aria-label="Connection map"></canvas>
+          </div>
+
+          <div class="roster-header">
+            <h3>People in this room</h3>
+            <div class="roster-actions">
+              <button class="text-button" id="copyRoomButton" type="button">Copy room link</button>
+              <button class="text-button muted" id="resetButton" type="button">Reset</button>
+            </div>
+          </div>
+          <div class="roster" id="participantList" aria-live="polite"></div>
+        </aside>
+
+        <section class="action-panel" aria-label="Create a connection card">
+          <form id="profileForm" class="profile-form">
+            <div class="form-heading">
+              <p class="eyebrow">Your card</p>
+              <h2>Find a person worth crossing the room for.</h2>
+            </div>
+
+            <label>
+              <span>Name</span>
+              <input id="nameInput" name="name" autocomplete="name" maxlength="36" required placeholder="Ava">
+            </label>
+
+            <label>
+              <span>I could talk about this for 20 minutes</span>
+              <input id="talkInput" name="talk" maxlength="90" required placeholder="film photography, street food, climate tech">
+            </label>
+
+            <label>
+              <span>I am trying to learn</span>
+              <input id="learnInput" name="learn" maxlength="90" required placeholder="public speaking, React, making better coffee">
+            </label>
+
+            <label>
+              <span>I can help someone with</span>
+              <input id="helpInput" name="help" maxlength="90" required placeholder="pitch practice, debugging CSS, resume feedback">
+            </label>
+
+            <label>
+              <span>I wish more people asked me about</span>
+              <input id="askInput" name="ask" maxlength="90" required placeholder="my hometown, side projects, the best book I read">
+            </label>
+
+            <div class="field-row">
+              <label>
+                <span>Conversation energy</span>
+                <select id="energyInput" name="energy">
+                  <option value="curious">Curious</option>
+                  <option value="practical">Practical</option>
+                  <option value="playful">Playful</option>
+                  <option value="deep">Deep</option>
+                </select>
+              </label>
+              <label>
+                <span>Group size</span>
+                <select id="groupInput" name="group">
+                  <option value="one-on-one">One on one</option>
+                  <option value="small-group">Small group</option>
+                </select>
+              </label>
+            </div>
+
+            <button class="primary-button" type="submit">Make my match</button>
+          </form>
+
+          <article id="matchCard" class="match-card empty" aria-live="polite">
+            <p class="eyebrow">Connection card</p>
+            <h2>Ready when you are.</h2>
+            <p class="empty-copy">Run the demo or add yourself to reveal a match with a reason, a first question, and a tiny plan.</p>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
